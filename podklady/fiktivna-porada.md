@@ -1,4 +1,4 @@
-# Fiktívne poznámky z redakčnej porady
+# Testovacie podklady z redakčnej porady
 
 Toto je syntetický výučbový vstup, nie záznam skutočnej porady.
 
