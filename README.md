@@ -75,7 +75,7 @@ Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za pr
 
 ### ChatGPT
 
-![Označené časti webového rozhrania ChatGPT](assets/rozhranie/chatgpt-rozhranie.jpg)
+![Označené časti webového rozhrania ChatGPT](https://raw.githubusercontent.com/miroslav-reiter/chatgpt-lab/a3dd2ac2cc8f9ea2e5bfe8544b8a134ba2649a07/ai_obrazky/chatgpt_pouzivatelske_rozhranie.png)
 
 | Časť rozhrania | Na čo slúži |
 | --- | --- |
@@ -88,11 +88,11 @@ Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za pr
 | Spodná informačná lišta | Upozorňuje na možné chyby. Dôležité fakty si overte v pôvodnom zdroji. |
 | ChatGPT Exporter | Ovládanie vpravo patrí rozšíreniu prehliadača, nie štandardnému ChatGPT. |
 
-Pôvodná ukážka: [ChatGPT Lab](https://github.com/miroslav-reiter/chatgpt-lab#používateľské-rozhranie-chatgpt). Názvy interných projektov sú skryté.
+Pôvodná ukážka: [ChatGPT Lab](https://github.com/miroslav-reiter/chatgpt-lab#používateľské-rozhranie-chatgpt).
 
 ### Google Gemini
 
-![Google Gemini s označenými prvkami 1 až 16](assets/rozhranie/gemini-rozhranie.jpg)
+![Google Gemini s označenými prvkami 1 až 16](https://raw.githubusercontent.com/miroslav-reiter/gemini-lab/eb85117d1ba7f7bce0e3c1c9a6d60b658d252ac9/ai_obrazky/gemini_pouzivatelske_rozhranie.png)
 
 | N | Prvok | Na čo slúži |
 | ---: | --- | --- |
@@ -133,37 +133,37 @@ Pôvodná ukážka: [Gemini Lab](https://github.com/miroslav-reiter/gemini-lab).
 
 #### Prehľad asistenta
 
-![ChatGPT Dots v bočnom paneli s kartami Aktivita, Súbory a Prispôsobiť](assets/rozhranie/dots-prehlad.jpg)
+![ChatGPT Dots v bočnom paneli s kartami Aktivita, Súbory a Prispôsobiť](assets/rozhranie/dots-prehlad.png)
 
 Dot otvoríte z bočného panela ChatGPT. V zobrazení asistenta nájdete karty **Aktivita**, **Súbory** a **Prispôsobiť**. Aktivita pomáha rozlíšiť, či úloha ešte prebieha, alebo už má výsledok.
 
 #### Hlasový hovor
 
-![Ovládanie hlasového hovoru s Dot](assets/rozhranie/dots-hovor.jpg)
+![Ovládanie hlasového hovoru s Dot](assets/rozhranie/dots-hovor.png)
 
 V hovore vidíte jeho trvanie. Prvé tlačidlo ovláda mikrofón, červené tlačidlo ukončí hovor.
 
 #### Prispôsobenie asistenta
 
-![Karta Prispôsobiť s možnosťami Osobnosť, Pokyny, Zariadenia a Prehliadač](assets/rozhranie/dots-prisposobenie.jpg)
+![Karta Prispôsobiť s možnosťami Osobnosť, Pokyny, Zariadenia a Prehliadač](assets/rozhranie/dots-prisposobenie.png)
 
 Karta **Prispôsobiť** spája nastavenia komunikácie a prístupu. Zmena osobnosti alebo pokynov sama o sebe neudeľuje prístup k aplikáciám ani zariadeniam.
 
 #### Vlastné pokyny
 
-![Okno Pokyny so skrytým súkromným obsahom](assets/rozhranie/dots-pokyny.jpg)
+![Okno Pokyny v ChatGPT Dots](assets/rozhranie/dots-pokyny.png)
 
 Do poľa **Pokyny** môžete napísať, akým jazykom má Dot odpovedať, v akom formáte má odovzdávať výsledky a kedy sa má pred akciou zastaviť. Nevkladajte heslá, prístupové kľúče ani osobné údaje.
 
 #### Aplikácie a doplnky
 
-![Položky E-mail, Kalendár, Kontakty a Prehliadať doplnky](assets/rozhranie/dots-aplikacie.jpg)
+![Položky E-mail, Kalendár, Kontakty a Prehliadať doplnky](assets/rozhranie/dots-aplikacie.png)
 
 Zoznam ukazuje, ku ktorým typom služieb môže Dot získať prístup. Samotná položka v zozname neznamená, že je služba pripojená. Pri každom pripojení si overte účet a povolenia na čítanie alebo zápis.
 
 #### Zariadenia a prehliadač
 
-![Okno Zariadenia s prehliadačom asistenta a skrytými názvami počítačov](assets/rozhranie/dots-zariadenia.jpg)
+![Okno Zariadenia s prehliadačom asistenta a zoznamom pripojených počítačov](assets/rozhranie/dots-zariadenia.png)
 
 V časti **Zariadenia** rozlíšite prehliadač asistenta a pripojené počítače. Pred úlohou so súbormi overte, na ktorom zariadení má Dot pracovať a aký prístup naozaj potrebuje.
 
