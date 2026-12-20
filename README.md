@@ -2,7 +2,6 @@
 
 Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligencie. Na testovacích podkladoch si porovnáte výstupy nástrojov, nastavíte bezpečné hranice asistenta a overíte, či sa úloha skutočne vykonala.
 
-**Autor:** RNDr. PhDr. Ing. Miroslav Reiter, PhD. et PhD., DSc, DBA  
 **Online kurz VITA:** [AI Nástroje Umelej Inteligencie v Praxi](https://www.vita.sk/online-kurz-ai-nastroje-umelej-inteligencie-v-praxi/)
 
 ## Obsah
@@ -11,9 +10,10 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 2. [Základné pojmy](#zakladne-pojmy)
 3. [Príprava pracovného prostredia](#priprava)
 4. [Výber AI nástroja podľa úlohy](#vyber-nastroja)
-5. [ChatGPT Dots a jeho nastavenia](#chatgpt-dots)
-6. [Cvičenia a vzorové riešenia](#cvicenia)
-7. [Odporúčaná literatúra a online zdroje](#zdroje)
+5. [Používateľské rozhranie ChatGPT a Google Gemini](#pouzivatelske-rozhrania)
+6. [ChatGPT Dots a jeho nastavenia](#chatgpt-dots)
+7. [Cvičenia a vzorové riešenia](#cvicenia)
+8. [Odporúčaná literatúra a online zdroje](#zdroje)
 
 <a name="co-si-vyskusate"></a>
 ## 🎯 Čo si vyskúšate
@@ -43,7 +43,7 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 <a name="priprava"></a>
 ## 🧰 Príprava pracovného prostredia
 
-1. Otvorte [testovacie poznámky z porady](podklady/fiktivna-porada.md). Neobsahujú údaje skutočných osôb ani zákazníkov.
+1. Otvorte [testovacie poznámky z porady](podklady/testovacia-porada.md). Neobsahujú údaje skutočných osôb ani zákazníkov.
 2. Vyberte si nástroj. Na zadania o výbere, kontrole zdrojov a formulovaní pokynov nepotrebujete platený účet ani konektor.
 3. Pri praktickej ukážke Dot overte dostupnosť na svojom účte. Ak ju nemáte, vyhodnoťte modelové situácie bez pripojenia služieb.
 4. Pracujte iba s kópiami a testovacími údajmi. Nepoužívajte firemný poštový účet, pracovný disk ani produkčný kalendár.
@@ -69,6 +69,52 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 
 Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za presnosť, použiteľnosť a dodržanie hraníc. Nejde o rebríček nástrojov; vyberáte vhodnejší nástroj pre jednu konkrétnu úlohu.
 
+
+<a name="pouzivatelske-rozhrania"></a>
+## 🖥️ Používateľské rozhranie ChatGPT a Google Gemini
+
+### ChatGPT
+
+![Označené časti webového rozhrania ChatGPT](assets/rozhranie/chatgpt-rozhranie.jpg)
+
+| Časť rozhrania | Na čo slúži |
+| --- | --- |
+| Nový čet a ľavý bočný panel | Začnete nový rozhovor alebo sa vrátite k existujúcemu. V paneli nájdete aj dostupné nástroje a aplikácie. |
+| Projekty | V jednom projekte združujete súvisiace čety, súbory a pokyny. |
+| Pracovný priestor | Ukazuje, či ste v osobnom alebo tímovom priestore. Skontrolujte ho pred pridaním pracovného dokumentu. |
+| Výber modelu | Vyberiete dostupný model alebo režim podľa toho, či potrebujete rýchlu odpoveď alebo dôkladnejšie spracovanie. |
+| Dočasný čet | Otvorí rozhovor mimo bežnej histórie. Neslúži ako náhrada pravidiel pre dôverné údaje. |
+| Uvítacia plocha a vstupné pole | Na úvodnej ploche zadáte prompt. Tlačidlo plus pridáva prílohy, mikrofón je na diktovanie a samostatná ikona otvára hlasový režim, ak je dostupný. |
+| Spodná informačná lišta | Upozorňuje na možné chyby. Dôležité fakty si overte v pôvodnom zdroji. |
+| ChatGPT Exporter | Ovládanie vpravo patrí rozšíreniu prehliadača, nie štandardnému ChatGPT. |
+
+Pôvodná ukážka: [ChatGPT Lab](https://github.com/miroslav-reiter/chatgpt-lab#používateľské-rozhranie-chatgpt). Názvy interných projektov sú skryté.
+
+### Google Gemini
+
+![Google Gemini s označenými prvkami 1 až 16](assets/rozhranie/gemini-rozhranie.jpg)
+
+| N | Prvok | Na čo slúži |
+| ---: | --- | --- |
+| 1 | Gemini | Označuje aplikáciu, v ktorej práve pracujete. |
+| 2 | Zbaliť bočný panel | Uvoľní miesto na hlavnej ploche. |
+| 3 | Nový čet | Otvorí samostatnú konverzáciu. |
+| 4 | Hľadať čety | Vyhľadá konverzáciu dostupnú v histórii. |
+| 5 | Knižnica | Sprístupňuje obsah uložený v knižnici podľa možností účtu. |
+| 6 | Nedávne konverzácie | Umožňuje pokračovať v predchádzajúcich četoch. |
+| 7 | Aktivita | Zobrazí nastavenia a dostupné záznamy aktivity. |
+| 8 | Profil používateľa | Pomôže overiť, ktorý účet je práve prihlásený. |
+| 9 | Nastavenia | Otvorí možnosti prispôsobenia a správy Gemini. |
+| 10 | Hlavná pracovná plocha | Tu čítate a ďalej spracúvate odpovede. |
+| 11 | Uvítacia obrazovka | Zobrazí sa pred zadaním prvého promptu. |
+| 12 | Vstupné pole promptu | Sem napíšete zadanie, podklady a požadovaný formát. |
+| 13 | Pridať prílohu | Pridá dostupný súbor alebo obrázok k zadaniu. |
+| 14 | Výber modelu | Prepína medzi možnosťami dostupnými na danom účte. |
+| 15 | Hlasový vstup | Nadiktujete text namiesto písania. |
+| 16 | Doplnkové možnosti | Sprístupnia ďalšie voľby pre aktuálnu obrazovku. |
+
+Pôvodná ukážka: [Gemini Lab](https://github.com/miroslav-reiter/gemini-lab). Názvy a dostupnosť funkcií v oboch rozhraniach sa môžu líšiť podľa účtu a verzie aplikácie.
+
 <a name="chatgpt-dots"></a>
 ## ⚙️ ChatGPT Dots a jeho nastavenia
 
@@ -82,12 +128,51 @@ Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za pr
 
 **Modelové zadanie:** „Z priložených testovacích podkladov vyber dve rozhodnutia a jednu otvorenú otázku. Ak termín nie je potvrdený, označ ho. Odpovedz do četu, nič neodosielaj a nič neupravuj.“
 
+
+### 📷 Rozhranie ChatGPT Dots na šiestich snímkach
+
+#### Prehľad asistenta
+
+![ChatGPT Dots v bočnom paneli s kartami Aktivita, Súbory a Prispôsobiť](assets/rozhranie/dots-prehlad.jpg)
+
+Dot otvoríte z bočného panela ChatGPT. V zobrazení asistenta nájdete karty **Aktivita**, **Súbory** a **Prispôsobiť**. Aktivita pomáha rozlíšiť, či úloha ešte prebieha, alebo už má výsledok.
+
+#### Hlasový hovor
+
+![Ovládanie hlasového hovoru s Dot](assets/rozhranie/dots-hovor.jpg)
+
+V hovore vidíte jeho trvanie. Prvé tlačidlo ovláda mikrofón, červené tlačidlo ukončí hovor.
+
+#### Prispôsobenie asistenta
+
+![Karta Prispôsobiť s možnosťami Osobnosť, Pokyny, Zariadenia a Prehliadač](assets/rozhranie/dots-prisposobenie.jpg)
+
+Karta **Prispôsobiť** spája nastavenia komunikácie a prístupu. Zmena osobnosti alebo pokynov sama o sebe neudeľuje prístup k aplikáciám ani zariadeniam.
+
+#### Vlastné pokyny
+
+![Okno Pokyny so skrytým súkromným obsahom](assets/rozhranie/dots-pokyny.jpg)
+
+Do poľa **Pokyny** môžete napísať, akým jazykom má Dot odpovedať, v akom formáte má odovzdávať výsledky a kedy sa má pred akciou zastaviť. Nevkladajte heslá, prístupové kľúče ani osobné údaje.
+
+#### Aplikácie a doplnky
+
+![Položky E-mail, Kalendár, Kontakty a Prehliadať doplnky](assets/rozhranie/dots-aplikacie.jpg)
+
+Zoznam ukazuje, ku ktorým typom služieb môže Dot získať prístup. Samotná položka v zozname neznamená, že je služba pripojená. Pri každom pripojení si overte účet a povolenia na čítanie alebo zápis.
+
+#### Zariadenia a prehliadač
+
+![Okno Zariadenia s prehliadačom asistenta a skrytými názvami počítačov](assets/rozhranie/dots-zariadenia.jpg)
+
+V časti **Zariadenia** rozlíšite prehliadač asistenta a pripojené počítače. Pred úlohou so súbormi overte, na ktorom zariadení má Dot pracovať a aký prístup naozaj potrebuje.
+
 <a name="cvicenia"></a>
 ## 🧪 Cvičenia a vzorové riešenia
 
 1. [Desať praktických zadaní](cvicenia/zadania.md)
 2. [Vzorové riešenia a kritériá kontroly](cvicenia/vzorove-riesenia.md)
-3. [Testovací podklad na porovnanie asistentov](podklady/fiktivna-porada.md)
+3. [Testovací podklad na porovnanie asistentov](podklady/testovacia-porada.md)
 
 <a name="zdroje"></a>
 ## 📖 Odporúčaná literatúra a online zdroje

@@ -1,6 +1,6 @@
 # 🧪 Desať praktických zadaní
 
-Používajte iba [testovacie poznámky](../podklady/fiktivna-porada.md). Zadania sú riešiteľné aj bez Dot a bez pripojenia externých účtov.
+Používajte iba [testovacie poznámky](../podklady/testovacia-porada.md). Zadania sú riešiteľné aj bez Dot a bez pripojenia externých účtov.
 
 1. Porovnajte tri scenáre: textová anotácia, odpoveď s citáciami z troch dokumentov, týždenná kontrola termínu. Pre každý vyberte vhodný typ nástroja.
 2. Požiadajte dvoch asistentov o dve potvrdené rozhodnutia a jednu otvorenú otázku. Použite rovnaký prompt.
