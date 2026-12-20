@@ -1,6 +1,6 @@
 # 🤖 AI Nástroje Lab
 
-Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligencie. Na fiktívnych podkladoch si porovnáte výstupy nástrojov, nastavíte bezpečné hranice asistenta a overíte, či sa úloha skutočne vykonala.
+Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligencie. Na testovacích podkladoch si porovnáte výstupy nástrojov, nastavíte bezpečné hranice asistenta a overíte, či sa úloha skutočne vykonala.
 
 **Autor:** RNDr. PhDr. Ing. Miroslav Reiter, PhD. et PhD., DSc, DBA  
 **Online kurz VITA:** [AI Nástroje Umelej Inteligencie v Praxi](https://www.vita.sk/online-kurz-ai-nastroje-umelej-inteligencie-v-praxi/)
@@ -43,7 +43,7 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 <a name="priprava"></a>
 ## 🧰 Príprava pracovného prostredia
 
-1. Otvorte [fiktívne poznámky z porady](podklady/fiktivna-porada.md). Neobsahujú údaje skutočných osôb ani zákazníkov.
+1. Otvorte [testovacie poznámky z porady](podklady/fiktivna-porada.md). Neobsahujú údaje skutočných osôb ani zákazníkov.
 2. Vyberte si nástroj. Na zadania o výbere, kontrole zdrojov a formulovaní pokynov nepotrebujete platený účet ani konektor.
 3. Pri praktickej ukážke Dot overte dostupnosť na svojom účte. Ak ju nemáte, vyhodnoťte modelové situácie bez pripojenia služieb.
 4. Pracujte iba s kópiami a testovacími údajmi. Nepoužívajte firemný poštový účet, pracovný disk ani produkčný kalendár.
@@ -60,6 +60,12 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 | 4 | Odpoveď z vybraných dokumentov | [Gemini Notebook](https://workspace.google.com/products/gemini-notebook/) | Sedí odpoveď s citovanou pasážou? |
 | 5 | Práca v aplikáciách Microsoft 365 | [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365/copilot) | Aké údaje sprístupní účet a kde sa objaví výsledok? |
 | 6 | Návrh vizuálu | [Adobe Firefly](https://www.adobe.com/products/firefly.html) | Je text čitateľný a je použitie vizuálu vhodné pre daný účel? |
+| 7 | Prieskum aktuálnej témy na webe | [Grok (xAI)](https://x.ai/grok) | Otvorte pôvodné zdroje, overte dátumy a odlíšte tvrdenie od komentára. |
+| 8 | Rozbor projektu, malá úprava kódu a testy | [ChatGPT Codex (OpenAI)](https://developers.openai.com/codex/) | Porovnajte navrhnuté zmeny so zadaním a skontrolujte výsledok testov pred začlenením. |
+| 9 | Práca s AI agentom vo vývojovom prostredí | [Google Antigravity](https://antigravity.google/) | Najprv si vyžiadajte plán; potom skontrolujte zmenené súbory a rozsah povolení. |
+| 10 | Prvý prehľad témy s odkazmi na zdroje | [Perplexity](https://www.perplexity.ai/hub) | Overte, či citovaný zdroj skutočne podporuje konkrétne tvrdenie. |
+| 11 | Návrhy kódu a vysvetlenia v editore | [GitHub Copilot](https://docs.github.com/en/copilot/get-started/about-github-copilot) | Otestujte návrh aj na hraničných vstupoch, nielen na ukážkovom príklade. |
+| 12 | Delegovanie úlohy s jasnými hranicami | [ChatGPT Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) | Rozlíšte návrh od vykonanej akcie a overte, kam má asistent prístup. |
 
 Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za presnosť, použiteľnosť a dodržanie hraníc. Nejde o rebríček nástrojov; vyberáte vhodnejší nástroj pre jednu konkrétnu úlohu.
 
@@ -74,14 +80,14 @@ Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za pr
 | Počítač | Rozlíšte cloudové prostredie a voliteľný prístup k vlastnému počítaču. Pred prácou overte zariadenie. |
 | Plánované kontroly | Zdroj, časové pásmo, podmienka upozornenia a podmienka ukončenia. |
 
-**Modelové zadanie:** „Z priložených fiktívnych poznámok vyber dve rozhodnutia a jednu otvorenú otázku. Ak termín nie je potvrdený, označ ho. Odpovedz do četu, nič neodosielaj a nič neupravuj.“
+**Modelové zadanie:** „Z priložených testovacích podkladov vyber dve rozhodnutia a jednu otvorenú otázku. Ak termín nie je potvrdený, označ ho. Odpovedz do četu, nič neodosielaj a nič neupravuj.“
 
 <a name="cvicenia"></a>
 ## 🧪 Cvičenia a vzorové riešenia
 
 1. [Desať praktických zadaní](cvicenia/zadania.md)
 2. [Vzorové riešenia a kritériá kontroly](cvicenia/vzorove-riesenia.md)
-3. [Fiktívny podklad na porovnanie asistentov](podklady/fiktivna-porada.md)
+3. [Testovací podklad na porovnanie asistentov](podklady/fiktivna-porada.md)
 
 <a name="zdroje"></a>
 ## 📖 Odporúčaná literatúra a online zdroje
@@ -91,6 +97,12 @@ Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za pr
 1. Ethan Mollick: [Co-Intelligence: Living and Working with AI](https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/) - praktické používanie AI pri práci a učení.
 2. Chip Huyen: [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/) - hodnotenie a nasadzovanie aplikácií s jazykovými modelmi.
 3. Martin Kleppmann: [Designing Data-Intensive Applications](https://dataintensive.net/) - doplnková referencia k práci s údajmi a spoľahlivosti integrácií.
+4. Maarten Grootendorst a Jay Alammar: [Hands-On Large Language Models](https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/) - praktické príklady jazykových modelov, vyhľadávania a práce s textom.
+5. James Phoenix a Mike Taylor: [Prompt Engineering for Generative AI](https://www.oreilly.com/library/view/prompt-engineering-for/9781098153427/) - návrh promptov, príklady a postupné vyhodnocovanie výstupov.
+6. Melanie Mitchell: [Artificial Intelligence: A Guide for Thinking Humans](https://us.macmillan.com/books/9781250404855/artificialintelligence/) - prehľad toho, čo AI dokáže a kde sa jej výstupom nedá automaticky veriť.
+7. Margaret A. Boden: [Artificial Intelligence: A Very Short Introduction](https://academic.oup.com/book/415) - stručný úvod do základných prístupov a pojmov umelej inteligencie.
+8. Chip Huyen: [Designing Machine Learning Systems](https://www.oreilly.com/library/view/designing-machine-learning-systems/9781098107956/) - dáta, nasadenie a sledovanie kvality modelov.
+9. Sebastian Raschka: [Build a Large Language Model (From Scratch)](https://www.manning.com/books/build-a-large-language-model-from-scratch) - technické pokračovanie pre čitateľov, ktorí chcú pochopiť, ako jazykový model funguje zvnútra.
 
 ### Voľne dostupné materiály
 
@@ -106,3 +118,8 @@ Porovnávajte na rovnakom vstupe. Každý výstup ohodnoťte 0 až 2 bodmi za pr
 10. [Anthropic: Claude](https://claude.com/product/overview)
 11. [NIST: AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 12. [VITA: Osnova online kurzu](https://www.vita.sk/online-kurz-ai-nastroje-umelej-inteligencie-v-praxi/)
+13. [xAI: Grok](https://x.ai/grok)
+14. [Google: Antigravity](https://antigravity.google/)
+15. [OpenAI: Dokumentácia Codex](https://developers.openai.com/codex/)
+16. [Perplexity: Prehľad a návody](https://www.perplexity.ai/hub)
+17. [GitHub: Dokumentácia GitHub Copilot](https://docs.github.com/en/copilot/get-started/about-github-copilot)
