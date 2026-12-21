@@ -12,8 +12,9 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 4. [Výber AI nástroja podľa úlohy](#vyber-nastroja)
 5. [Používateľské rozhranie ChatGPT a Google Gemini](#pouzivatelske-rozhrania)
 6. [ChatGPT Dots a jeho nastavenia](#chatgpt-dots)
-7. [Cvičenia a vzorové riešenia](#cvicenia)
-8. [Odporúčaná literatúra a online zdroje](#zdroje)
+7. [ChatGPT Skydive](#chatgpt-skydive)
+8. [Cvičenia a vzorové riešenia](#cvicenia)
+9. [Odporúčaná literatúra a online zdroje](#zdroje)
 
 <a name="co-si-vyskusate"></a>
 ## 🎯 Čo si vyskúšate
@@ -166,6 +167,81 @@ Zoznam ukazuje, ku ktorým typom služieb môže Dot získať prístup. Samotná
 ![Okno Zariadenia s prehliadačom asistenta a zoznamom pripojených počítačov](assets/rozhranie/dots-zariadenia.png)
 
 V časti **Zariadenia** rozlíšite prehliadač asistenta a pripojené počítače. Pred úlohou so súbormi overte, na ktorom zariadení má Dot pracovať a aký prístup naozaj potrebuje.
+
+<a name="chatgpt-skydive"></a>
+## 🖥️ ChatGPT Skydive
+
+ChatGPT Skydive umožňuje zadať úlohu hlasom alebo textom a sledovať, ako asistent pracuje v rozhraní počítača. Namiesto toho, aby len opísal postup, môže počas relácie klikať, písať a prechádzať medzi aplikáciami. Prácu môžete usmerniť alebo zastaviť. Ukážky nižšie sú z Windows; dostupnosť si overte vo vlastnej desktopovej aplikácii.
+
+### Na čo sa používa
+
+- **Vyplnenie formulára z viditeľného podkladu:** napríklad prepísanie položiek z testovacej účtenky do formulára výdavkov.
+- **Práca v niekoľkých aplikáciách:** napríklad prenesenie schválených hodnôt z tabuľky do pripraveného dokumentu.
+- **Vedená práca s rozhraním:** napríklad nájdenie nastavenia v otvorenej aplikácii a zastavenie pred uložením zmeny.
+
+### Úloha na vyskúšanie
+
+> Z otvorenej testovacej účtenky vyplň dátum, obchodníka, mesto, položky a sumy do formulára. Čo nevieš jednoznačne prečítať, nechaj prázdne. Formulár neodosielaj. Na konci mi ukáž, čo si vyplnil, aby som to mohol porovnať s účtenkou.
+
+Pred spustením zatvorte okná, ktoré do zadania nepatria. Pred odoslaním formulára ručne skontrolujte najmä množstvá, daň a celkovú sumu.
+
+### Sprievodca a ukážka vo Windows
+
+#### 1. Privítanie
+
+**Privítanie.** Sprievodca predstavuje zadávanie úloh hlasom alebo písaním.
+
+![Uvítanie v Skydive s možnosťou ovládať počítač hlasom alebo písaním](assets/skydive/01-uvod.png)
+
+#### 2. Prístup k obrazovke
+
+**Prístup k obrazovke.** Po povolení Skydive počas práce posiela živý obraz obrazovky do OpenAI. Viditeľné môžu byť aj iné okná, správy a upozornenia.
+
+![Povolenie Screen Recording v sprievodcovi Skydive pre Windows](assets/skydive/02-pristup-k-obrazovke.png)
+
+#### 3. Klávesová skratka
+
+**Klávesová skratka vo Windows.** Zobrazená skratka je `Ctrl + Shift + Space`. Sprievodca uvádza, že sa dá neskôr zmeniť v nastaveniach.
+
+![Spustenie Skydive klávesovou skratkou Ctrl + Shift + Space](assets/skydive/03-klavesova-skratka.png)
+
+#### 4. Hlas a mikrofón
+
+**Hlas a mikrofón.** Hlasové zadanie je voliteľné. Ak je mikrofón zapnutý, zachytený zvuk môže zahŕňať aj rozhovory v okolí.
+
+![Voľba práce s mikrofónom alebo pokračovania bez hlasu](assets/skydive/04-hlas-a-mikrofon.png)
+
+#### 5. Ukážka výdavkov
+
+**Ukážka výdavkov.** Cvičná účtenka je podklad, formulár `New expense` je miesto, kam sa údaje prepisujú.
+
+![Testovacia účtenka vedľa formulára New expense](assets/skydive/05-ukazka-vydavkov.png)
+
+#### 6. Zadanie úlohy
+
+**Zadanie úlohy.** V ukážke je príkaz `Fill out expense form`. Pri vlastnom zadaní je lepšie doplniť, ktoré údaje sa smú vyplniť a kde sa má Skydive zastaviť.
+
+![Panel Control computer a zadanie Fill out expense form](assets/skydive/06-zadanie.png)
+
+#### 7. Zastavenie
+
+**Zastavenie.** Sprievodca ukazuje tlačidlo `Stop` a dvojité stlačenie `Esc` mimo textového poľa Skydive.
+
+![Návod Stopping Skydive s tlačidlom Stop a dvojitým stlačením Esc](assets/skydive/07-zastavenie.png)
+
+#### 8. Ikona Skydive
+
+**Ikona.** Ikona Skydive je na zábere vpravo od ikony ChatGPT.
+
+![Ikony ChatGPT a Skydive vedľa seba](assets/skydive/08-ikona.png)
+
+#### 9. Dokončenie nastavenia
+
+**Záver sprievodcu.** Obrazovka `Skydive is ready` potvrdzuje dokončenie úvodného nastavenia v ukážke.
+
+![Záverečná obrazovka sprievodcu Skydive is ready](assets/skydive/09-pripravene.png)
+
+Oficiálny zdroj: [OpenAI: Meet Skydive](https://openai.com/index/meet-skydive/).
 
 <a name="cvicenia"></a>
 ## 🧪 Cvičenia a vzorové riešenia
