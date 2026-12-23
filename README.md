@@ -36,11 +36,11 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 
 | Pojem | Čo znamená v laboratóriu |
 | --- | --- |
-| Prompt | Zadanie pre AI: cieľ, podklad, hranice, formát a kontrola výsledku. |
-| Model a nástroj | Model vytvára odpoveď. Nástroj napríklad vyhľadá zdroj, prečíta súbor alebo pripraví výstup v aplikácii. |
-| Dot | Osobný AI asistent v ChatGPT, ktorému môžete zadať cieľ a nadviazať na prebiehajúcu prácu. |
-| Konektor | Pripojenie k aplikácii. Každé pripojenie môže mať iný rozsah prístupu. |
-| Plánovaná úloha | Budúca alebo opakovaná kontrola s termínom, podmienkou upozornenia a podľa potreby aj koncom. |
+| 💬 Prompt | Zadanie pre AI: cieľ, podklad, hranice, formát a kontrola výsledku. |
+| ⚙️ Model a nástroj | Model vytvára odpoveď. Nástroj napríklad vyhľadá zdroj, prečíta súbor alebo pripraví výstup v aplikácii. |
+| 🤖 Dot | Osobný AI asistent v ChatGPT, ktorému môžete zadať cieľ a nadviazať na prebiehajúcu prácu. |
+| 🔌 Konektor | Pripojenie k aplikácii. Každé pripojenie môže mať iný rozsah prístupu. |
+| 📅 Plánovaná úloha | Budúca alebo opakovaná kontrola s termínom, podmienkou upozornenia a podľa potreby aj koncom. |
 
 <a name="prompty"></a>
 ## 📝 Prompty v praxi
