@@ -60,115 +60,114 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 
 Framework je pomôcka na usporiadanie zadania, nie osobitný režim AI. Rozpis skratiek sa medzi príručkami môže líšiť; tabuľka používa tieto pracovné varianty. Ku každej štruktúre podľa potreby doplňte podklady, hranice a spôsob overenia.
 
-| Rámec | Komponenty a vhodné použitie | Krátky príklad |
-| --- | --- | --- |
-| **TAG** | **Task** (úloha), **Action** (postup), **Goal** (cieľ). Rýchla požiadavka s jasným výsledkom. | „Z poznámok vyber otvorené otázky; zlúč duplicity; priprav zoznam na ďalšiu poradu.“ |
-| **RTF** | **Role** (pracovná perspektíva), **Task** (úloha), **Format** (formát). Keď záleží na publiku alebo forme. | „Ako editor pre začiatočníkov vysvetli tri pojmy. Použi tabuľku pojem, vysvetlenie, príklad.“ |
-| **CRAFT** | **Context** (kontext), **Role** (perspektíva), **Action** (úloha), **Format** (formát), **Target audience** (publikum). Brief pre tvorbu obsahu. | „Interná migrácia, rola dokumentaristu: priprav kontrolný zoznam s krokmi a dôkazmi pre nových kolegov.“ |
-| **CO-STAR** | **Context** (kontext), **Objective** (cieľ), **Style** (štýl), **Tone** (tón), **Audience** (publikum), **Response** (podoba odpovede). Keď treba riadiť spôsob komunikácie. | „Mešká migrácia. Informuj vedenie vecne a pokojne, bez technických skratiek, v troch bodoch: stav, dopad, ďalší krok.“ |
-| **RISEN** | **Role** (perspektíva), **Instructions** (pravidlá), **Steps** (kroky), **End goal** (výsledok), **Narrowing** (hranice). Viackroková úloha s obmedzeniami. | „Ako analytik najprv skontroluj stĺpce, potom zrátaj tržby, nakoniec vysvetli odchýlky; pôvodné údaje nemeň.“ |
-| **ReAct** | **Reasoning + Acting** (uvažovanie spojené s akciami): vyber povolený nástroj, získaj pozorovanie a podľa neho rozhodni, čo overiť ďalej. Je to pracovný postup pre nástroje, nie skratka na výpis vnútorných úvah. | „Prečítaj dva povolené zdroje, pri rozpore over dátum vydania. Vráť len výsledok, odkazy a krátky záznam vykonaných kontrol. Nič nezapisuj.“ |
+| N | Rámec | Komponenty a vhodné použitie | Krátky príklad |
+| ---: | --- | --- | --- |
+| 1 | 🎯 **TAG** | **Task** (úloha), **Action** (postup), **Goal** (cieľ). Rýchla požiadavka s jasným výsledkom. | „Z poznámok vyber otvorené otázky; zlúč duplicity; priprav zoznam na ďalšiu poradu.“ |
+| 2 | 🧩 **RTF** | **Role** (pracovná perspektíva), **Task** (úloha), **Format** (formát). Keď záleží na publiku alebo forme. | „Ako editor pre začiatočníkov vysvetli tri pojmy. Použi tabuľku pojem, vysvetlenie, príklad.“ |
+| 3 | 🛠️ **CRAFT** | **Context** (kontext), **Role** (perspektíva), **Action** (úloha), **Format** (formát), **Target audience** (publikum). Brief pre tvorbu obsahu. | „Interná migrácia, rola dokumentaristu: priprav kontrolný zoznam s krokmi a dôkazmi pre nových kolegov.“ |
+| 4 | 🌟 **CO-STAR** | **Context** (kontext), **Objective** (cieľ), **Style** (štýl), **Tone** (tón), **Audience** (publikum), **Response** (podoba odpovede). Keď treba riadiť spôsob komunikácie. | „Mešká migrácia. Informuj vedenie vecne a pokojne, bez technických skratiek, v troch bodoch: stav, dopad, ďalší krok.“ |
+| 5 | 🪜 **RISEN** | **Role** (perspektíva), **Instructions** (pravidlá), **Steps** (kroky), **End goal** (výsledok), **Narrowing** (hranice). Viackroková úloha s obmedzeniami. | „Ako analytik najprv skontroluj stĺpce, potom zrátaj tržby, nakoniec vysvetli odchýlky; pôvodné údaje nemeň.“ |
+| 6 | 🔁 **ReAct** | **Reasoning + Acting** (uvažovanie spojené s akciami): vyber povolený nástroj, získaj pozorovanie a podľa neho rozhodni, čo overiť ďalej. Je to pracovný postup pre nástroje, nie skratka na výpis vnútorných úvah. | „Prečítaj dva povolené zdroje, pri rozpore over dátum vydania. Vráť len výsledok, odkazy a krátky záznam vykonaných kontrol. Nič nezapisuj.“ |
 
 Podrobnejšie: [OpenAI: Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering), [Google Cloud: Prompt design strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies) a [ReAct: pôvodná publikácia o práci s nástrojmi](https://arxiv.org/abs/2210.03629).
 
 ### 12 promptov na skopírovanie
 
-Nahraďte hodnoty v zložených zátvorkách a vložte iba podklady, ktoré smiete zdieľať. Každý blok je samostatné zadanie. Keď nástroj nemá prístup k prílohe, webu alebo aplikácii, má označiť, čo nemohol overiť.
+Každý blok je pripravený na skopírovanie. Pri zadaniach s prílohou pridajte vlastný súbor bez citlivých údajov. Ostatné si môžete vyskúšať hneď na údajoch priamo v zadaní.
 
-#### 1. Rozhodovací podklad pre vedenie
+#### 1. Odpovedzte zákazníkovi na meškajúcu objednávku
 
 ```text
-Priprav podklad pre {komisia} k rozhodnutiu {otázka} do {termín}. Máme možnosti {možnosti}, pevné obmedzenia {obmedzenia} a kritériá {kritériá_s_váhami}.
-Pracuj s týmto materiálom: <podklady>{poznámky_a_čísla}</podklady>. Oddel fakty, predpoklady a návrhy. Pri rozpore uveď obe tvrdenia a odkazy na ich miesta v podkladoch.
-Vráť verdikt v dvoch vetách, tabuľku možnosť | prínos | náklad | riziko | dôkaz a tri otázky pred schválením. Ak sú dodané váhy, uveď stupnicu, súčet váh a výpočet skóre; inak nevyhlasuj číselné poradie. Povedz, ktorý chýbajúci údaj by mohol verdikt zmeniť. Rozhodnutie nevykonávaj.
+Napíš zdvorilú odpoveď zákazníčke, ktorá sa pýta, prečo jej objednávka ešte nedorazila. Objednávku vytvorila v pondelok a dnes je štvrtok. Platbu sme prijali, balík ešte nemá sledovacie číslo a dátum doručenia nevieme. Sklad preveríme do konca nasledujúceho pracovného dňa.
+Daj mi predmet a text e-mailu do 100 slov. Ospravedlň sa za čakanie, potvrď iba overené informácie a povedz, kedy sa ozveme s aktualizáciou. Pred dokončením skontroluj, že nesľubuješ dátum doručenia. E-mail neodosielaj.
 ```
 
-#### 2. E-mail zákazníkovi pri nejasnej reklamácii
+#### 2. Vyhodnoťte mesačné tržby v Exceli
 
 ```text
-Napíš návrh odpovede v jazyku {jazyk} pre {typ_zákazníka}. Situáciu čítaj iba z <správy>{vlákno_bez_osobných_údajov}</správy> a z <pravidlá>{schválené_pravidlá}</pravidlá>.
-Uznaj konkrétny problém, vysvetli, čo už vieme, a pomenuj jeden vykonateľný ďalší krok. Ak nie je jasné, čo môžeme ponúknuť, nevymýšľaj odškodné, stav ani termín; polož jednu otázku alebo odkáž na ručné overenie.
-Vráť predmet, text do {max_slov} slov a pod ním samostatnú internú poznámku: čo overiť pred odoslaním a na ktorú pasáž pravidiel sa odvolávaš. Internú poznámku nezahrň do správy. Nič neposielaj.
+Analyzuj priložený excelový súbor. Zaujíma ma, ako sa menili tržby po mesiacoch, ktoré tri produkty prispeli najviac a či v dátach niečo nesedí.
+Najprv mi povedz, ktoré hárky a stĺpce používaš. Ak sú v súbore vratky, ukáž hrubé aj čisté tržby a vysvetli výpočet. Podozrivé duplicity a prázdne dátumy označ, ale neopravuj ich. Ak nevieš rozlíšiť vratku od predaja, vypíš dotknuté riadky a neodhaduj výsledok naslepo.
+Vráť mesačnú tabuľku, tri konkrétne zistenia a jeden vhodný graf s pomenovanými osami, alebo návod na jeho vytvorenie. Výsledný súčet porovnaj so súčtom zdrojových riadkov a pôvodný súbor nemeň.
 ```
 
-#### 3. Kontrola dát pred mesačným reportom
+#### 3. Zhrňte dlhšie oznámenie do krátkej správy
 
 ```text
-Skontroluj <dáta>{CSV_alebo_tabuľka}</dáta> za {obdobie}. Definície ukazovateľov sú {definície}; kľúč riadka je {kľúč}; mena, časové pásmo a pravidlá zaokrúhľovania sú {konvencie}.
-Najprv nájdi chýbajúce hodnoty, duplicity, nesediace jednotky a dátumy mimo rozsahu. Uveď, čo v jednotlivých výpočtoch vylučuješ a prečo. Potom vypočítaj {ukazovatele} dvoma kontrolovateľnými spôsobmi, kde je to možné (napr. súčet podľa riadkov a podľa skupín).
-Vráť tabuľku ukazovateľ | hodnota | vzorec | počet použitých riadkov | výhrada. Na konci dolož jeden ručne overiteľný výpočet a rozdiel kontrolných súčtov. Pôvodný súbor nemeň; nepočítateľné hodnoty označ „nedá sa určiť“.
+Zhrň tento oznam pre kolegov, ktorí majú na čítanie pol minúty:
+„Od pondelka 11. januára budeme žiadosti o opravu zariadení zapisovať cez formulár na intranete. E-mailová podpora končí v piatok 8. januára o 16:00. Otvorené e-mailové žiadosti zostanú v platnosti a netreba ich zadávať znova. Pri výpadku, ktorý zastaví prácu viacerých ľudí, naďalej volajte na internú linku 123. Postup pre externých spolupracovníkov sa nemení.“
+Vráť jednu vetu s hlavnou zmenou a tri krátke body: čo treba urobiť, odkedy a aká platí výnimka. Na konci skontroluj, či sa nestratil termín skončenia e-mailovej podpory ani informácia o otvorených žiadostiach. Nič nepridávaj, ak to v ozname nie je.
 ```
 
-#### 4. Prieskum z dokumentov s citáciami
+#### 4. Preložte pracovný e-mail do prirodzenej angličtiny
 
 ```text
-Odpovedz na otázku {výskumná_otázka} pre publikum {publikum}. Najprv vyber z <zdroje>{dokumenty_alebo_odkazy}</zdroje tie, ktoré otázku priamo pokrývajú, a uveď kritérium výberu. Nečítaj ďalšie súbory mimo uvedeného rozsahu; web použij len ak je {web_povolený} = áno.
-Vráť krátku odpoveď, tabuľku tvrdenie | zdroj | strana/oddiel | čo zdroj potvrdzuje | obmedzenie a nakoniec otvorené rozpory. Rozlišuj pôvodný výskum, sekundárny prehľad a názor.
-Necituj neotvorený zdroj ako prečítaný a nevymýšľaj názvy, strany ani DOI. Ak zdroje na odpoveď nestačia, uveď presne, čo treba dohľadať.
+Prelož do prirodzenej angličtiny:
+„Dobrý deň, ďakujem za podklady. Dokument som si prešiel a k rozpočtu mám ešte dve otázky. Mohli by sme si prejsť položky za dopravu a montáž v stredu o 10:00? Ak vám termín nevyhovuje, pošlite mi, prosím, iný návrh. Ďakujem.“
+Použi zdvorilý, ale nie strojený tón. Chcem iba hotový e-mail s krátkym predmetom. Zachovaj deň, čas aj obe položky, nedopĺňaj časové pásmo a z návrhu termínu neurob potvrdené stretnutie.
 ```
 
-#### 5. Úprava textu pre iné publikum
+#### 5. Naplánujte pracovný týždeň
 
 ```text
-Prepíš <text>{pôvodný_text}</text> pre {cieľové_publikum} na {kanál}. Má to viesť k {želaný_ďalší_krok}. Použi tón {tón}, najviac {max_slov} slov a zachovaj doslova {nemenné_vety_alebo_údaje}.
-Skráť všeobecné formulácie, vysvetli iba nevyhnutné odborné výrazy a daj konkrétny príklad výlučne vtedy, ak je doložený v podklade. Nevymýšľaj referencie, čísla ani sľuby.
-Vráť novú verziu pripravenú na kopírovanie, potom tabuľku maximálne troch podstatných zmien s krátkym zdôvodnením. Over mená, čísla, odkazy a zachovanie významu proti originálu. Ak limity kolidujú, upozorni na to osobitne, nevypúšťaj povinný údaj.
+Priprav mi realistický plán na pondelok až piatok. Pracujem od 9:00 do 17:00, obed mám od 12:00 do 13:00. V utorok od 10:00 do 11:00 a vo štvrtok od 14:00 do 15:00 mám pevné stretnutia.
+Do stredy do 15:00 musím dokončiť report (3 hodiny). Do piatka mám pripraviť prezentáciu (4 hodiny) a vybaviť administratívu (2 hodiny). Každý deň chcem 30 minút na e-maily a aspoň 45 minút rezervy. Na dlhšie úlohy mi vyhraď najviac dvojhodinové bloky.
+Vráť tabuľku deň, čas, úloha a krátku poznámku, čo presunúť pri nečakanej práci. Over kolízie, trvanie a termín reportu. Nič nevkladaj do kalendára.
 ```
 
-#### 6. Návrh malej úpravy kódu a testov
+#### 6. Pripravte osnovu krátkej prezentácie
 
 ```text
-Pracuj iba s <kód>{dodaný_kód}</kód> a so zadaním {očakávané_správanie} v prostredí {jazyk_a_verzia}. Nemeň verejné rozhranie, závislosti ani iné moduly bez súhlasu. Nevkladaj heslá ani prístupové kľúče.
-Najprv zhrň súčasné a želané správanie a pomenuj predpoklady. Potom navrhni najmenšiu zmenu ako diff a pridaj testy pre bežný vstup, hraničnú hodnotu a neplatný vstup. Pri každom teste uveď presný očakávaný výstup.
-Vráť sekcie „Rozsah“, „Diff“, „Testy“ a „Neoverené“. Ak testy v povolenom testovacom prostredí spustíš, uveď príkaz a výsledok; ak nie, označ ich ako nespustené. Bez výslovného súhlasu nič necommituj ani nenasadzuj.
+Navrhni šesť snímok na sedemminútovú prezentáciu „Ako spraviť poradu kratšiu a užitočnejšiu“. Publikum je malý tím, ktorý má každý týždeň hodinovú poradu bez jednotnej agendy. Cieľ je dohodnúť na skúšku 30-minútovú poradu s agendou a zápisom rozhodnutí.
+Ku každej snímke daj krátky nadpis, najviac tri stručné body, návrh jednoduchého vizuálu a jednu vetu pre rečníka. Zahrň ukážkovú agendu s konkrétnymi časmi a príklad zápisu jedného rozhodnutia.
+Skontroluj, že časy v ukážkovej agende dávajú spolu 30 minút. Nevymýšľaj výskumy, percentá ani výsledky, ktoré tím ešte nezmeral.
 ```
 
-#### 7. Príprava na poradu s viacerými záujmami
+#### 7. Vytiahnite dôležité termíny a povinnosti z PDF
 
 ```text
-Priprav agendu na {trvanie_minút} minút k téme {téma}, pre {roly} a k rozhodnutiu {rozhodnutie}. Vychádzaj z <podklady>{poznámky_a_obmedzenia}</podklady>.
-Rozdeľ body na informovanie, diskusiu a rozhodnutie. Pri každom rozhodnutí navrhni moderátorskú otázku a popíš dôkaz, ktorý umožní uzavrieť diskusiu. Ak z podkladov nevyplýva vlastník, označ ho „určí sa“.
-Vráť tabuľku minúty | cieľ | otázka | vlastník | výstup, potom návrh zápisu s poľami rozhodnutie, zodpovednosť, termín a otvorená otázka. Skontroluj súčet času. Neposielaj pozvánku ani nemeň kalendár.
+Otvor priložené PDF a vyhľadaj všetky výslovne uvedené termíny a úlohy. Pri každej položke rozlíš, či ide o povinnosť, odporúčanie alebo iba zmienku o dátume.
+Vráť tabuľku dátum | čo treba urobiť | kto je uvedený | strana | krátka citácia. Usporiadaj ju podľa dátumu. Ak dokument používa relatívny termín ako „do 10 dní od doručenia“, zachovaj pôvodné znenie a presný dátum dopočítaj iba pri doloženom dátume doručenia.
+Na konci uveď, ktoré strany si nevedel prečítať. Nehádaj chýbajúce osoby, termíny ani čísla strán.
 ```
 
-#### 8. Plán učenia s merateľným pokrokom
+#### 8. Precvičte si angličtinu pri krátkom rozhovore
 
 ```text
-Priprav plán učenia {zručnosť} z úrovne {vstupná_úroveň} za {počet_týždňov} týždňov, s najviac {minúty_týždenne} minútami týždenne. Cieľová praktická úloha je {konkrétny_výstup}; môžem používať iba {zdroje_a_nástroje}.
-Každý týždeň navrhni jednu praktickú úlohu, krátke opakovanie a kontrolu s merateľným kritériom. Po každom druhom týždni navrhni, čo vypustiť alebo zmeniť, ak kontrolu nesplním. Nepriraďuj nástroje alebo platené zdroje mimo zoznamu.
-Vráť tabuľku týždeň | minúty | úloha | výstup | overenie a krátky záverečný test bez odpovedí. Skontroluj časové súčty a povedz, ktorá zručnosť je len doplnková.
+Precvič so mnou angličtinu na úrovni A2. Som v hoteli a chcem oznámiť, že v izbe nefunguje kúrenie. Hraj recepčného. Začni jednou krátkou otázkou v angličtine a vždy počkaj na moju odpoveď.
+Po každej odpovedi mi oprav najviac jednu dôležitú chybu, ukáž prirodzenejšiu anglickú vetu a pokračuj ďalšou otázkou. Pokračuj najviac päť výmen. Nepoužívaj pokročilé frázy bez vysvetlenia.
+Na konci zhrň tri užitočné vety a daj mi jednu novú situáciu na overenie. Správnu odpoveď na ňu ukáž až po mojom pokuse.
 ```
 
-#### 9. Rodinný výlet s rezervou
+#### 9. Porovnajte ceny pred nákupom
 
 ```text
-Priprav jednodňový plán pre {miesto} na {dátum} pre {skupina} z {východiskové_miesto}, s dopravou {doprava}, rozpočtom {rozpočet} a obmedzeniami {mobilita_strava_a_čas}.
-Navrhni hlavnú trasu a náhradný plán pri zlom počasí. Ak máš povolený web, over otváracie hodiny, dostupnosť a cenu na stránkach prevádzkovateľov k uvedenému dátumu; inak označ tieto údaje „neoverené“. Oddeľ rezervu na presuny od času programu.
-Vráť časový plán, rozpočet rozdelený na položky a krátky zoznam vecí, ktoré treba skontrolovať ráno. Uveď, či je suma na osobu alebo na skupinu a či sa zmestí do limitu. Nič nekupuj ani nerezervuj.
+Pomôž mi porovnať tri ponuky 27-palcového monitora na prácu s dokumentmi. Potrebujem rozlíšenie aspoň 2560 × 1440, pripojenie cez HDMI a chcem zaplatiť najviac 250 € vrátane dopravy. Použi odkazy alebo snímky ponúk, ktoré prikladám.
+Pri každej ponuke uveď presný model, rozlíšenie, konektory, cenu, dopravu, celkovú sumu a dostupnosť. Parametre pri nejasnostiach over u výrobcu, cenu u predajcu; ak údaj nevieš overiť, nechaj ho jasne označený. Neznámu dopravu nepočítaj ako nulu.
+Vráť porovnávaciu tabuľku a odporuč jednu ponuku s konkrétnym dôvodom. Over, že ju do limitu dostane až celková cena a že ponuky patria k správnym modelom. Nič nekupuj.
 ```
 
-#### 10. Prehľad domácich výdavkov bez zdieľania citlivých údajov
+#### 10. Nájdite opakujúce sa problémy v recenziách
 
 ```text
-Z <dáta>{anonymizovaný_zoznam_výdavkov}</dáta za {mesiac} priprav prehľad podľa {kategórie}. Mena je {mena}, mesačný cieľ je {suma}. Za bežný výdavok nepovažuj presuny medzi vlastnými účtami; vratky ukáž osobitne.
-Vráť tabuľku kategória | výdavky | vratky | čistá suma | rozdiel oproti plánu. Sporné riadky uveď samostatne a nepriraďuj ich potichu. Navrhni dva porovnateľné varianty obmedzenia opakovaných výdavkov s predpokladmi.
-Skontroluj, že súčet kategórií a nepriradených položiek sedí s čistým súčtom vstupu. Nežiadaj čísla účtov, kariet ani prihlásenie; nevykonávaj platby a nedávaj investičné odporúčania.
+Zhodnoť týchto päť testovacích recenzií e-shopu: „Tovar prišiel rýchlo, ale krabica bola poškodená.“ „Objednávka prišla o dva dni neskôr.“ „Podpora odpovedala hneď a problém vyriešila.“ „Krabica bola preliačená, výrobok v poriadku.“ „Na odpoveď podpory som čakal tri dni.“
+Očísluj recenzie podľa poradia a zoskup pripomienky do tém. Jedna recenzia môže patriť do viacerých tém; pozitívne a negatívne zmienky počítaj osobitne. Vráť tabuľku téma | pozitívne | negatívne | čísla recenzií a odporuč jednu vec, ktorú by mal e-shop preveriť najskôr.
+Skontroluj počty proti pôvodným vetám. Z piatich recenzií nerob záver o všetkých zákazníkoch a nevymýšľaj príčiny problémov.
 ```
 
-#### 11. Jedálny plán zo zásob
+#### 11. Spočítajte domáci rozpočet z bežných údajov
 
 ```text
-Navrhni jedlá pre {počet_osôb} na {počet_dní} dní. Mám <zásoby>{položky_a_množstvá}</zásoby>, {vybavenie}, najviac {minúty_na_jedlo} minút na prípravu a rozpočet {limit}. Nepoužívaj {vylúčené_prísady}.
-Uprednostni využitie otvorených zásob, pokiaľ je ich použiteľnosť potvrdená; ak nevieš, označ, čo vyžaduje kontrolu. Uveď množstvo na porciu a nákupný zoznam len s tým, čo chýba. Ceny zadané v podklade odlíš od odhadov.
-Vráť tabuľku deň | jedlo | množstvá | čas a potom nákupný zoznam s kontrolou rozpočtu. Nevydávaj recept za bezpečný pri alergii bez overenia zloženia na obale. Nekupuj potraviny.
+Zostav mesačný rozpočet z týchto testovacích údajov v eurách: príjem 1 650; bývanie 620; energie 135; potraviny 290; doprava 72; telefón a internet 38; predplatné 34; reštaurácie 118; ostatné 96. Chcem si odložiť 200 € mesačne.
+Vráť tabuľku príjmy, výdavky a zostatok. Vypočítaj, koľko chýba alebo zostáva po odložení 200 €, a navrhni dva realistické varianty úpravy iba vo variabilných výdavkoch. Pri každom ukáž presnú zmenu v eurách a nový zostatok.
+Skontroluj všetky súčty. Neber navrhovanú úsporu za už dosiahnutú a nepridávaj výdavky, ktoré som neuviedol.
 ```
 
-#### 12. Porovnanie predplatných z cenníkov
+#### 12. Pripravte sa na pracovný pohovor
 
 ```text
-Porovnaj služby {varianty} pre {scenár_použitia}. Mám rozpočet {limit}, povinné funkcie {funkcie} a údaje v <cenníky>{výňatky_alebo_odkazy}</cenníky>. Ak máš povolený web, použi oficiálne cenníky pre {krajina_a_mena} a zaznamenaj dátum kontroly.
-Pri každej službe odlíš akciovú cenu od obnovy, mesačnú platbu od ročného záväzku a uvedenú DPH od neoverenej. Porovnaj cenu za prvých 12 mesiacov a cenu ďalších 12 mesiacov iba tam, kde to údaje umožnia.
-Vráť tabuľku variant | povinné funkcie | 1. rok | obnova | čo treba overiť | zdroj a odporuč variant pre daný scenár. Uveď vzorec, hlavný kompromis a hranicu, pri ktorej by ste vybrali inak. Nič neobjednávaj, neruš ani neaktivuj.
+Nacvič so mnou pohovor na pozíciu administratívneho pracovníka. Inzerát uvádza evidenciu objednávok, Excel, komunikáciu so zákazníkmi a kontrolu termínov. Moja skutočná skúsenosť: rok som evidoval dodávky, v Exceli používam filtre a súčty, zákazníkom som odpovedal e-mailom. Nemám skúsenosť s vedením tímu.
+Pýtaj sa postupne, vždy po jednej otázke. Po mojej odpovedi stručne pomenuj, čo je presvedčivé a čo treba spresniť. Keď chýba konkrétny príklad alebo výsledok, najprv si ho odo mňa vypýtaj; nevymýšľaj čísla, funkcie ani skúsenosti.
+Po piatich otázkach vráť dve silné stránky, dve veci na tréning a jednu otázku, ktorú sa môžem opýtať zamestnávateľa. Skontroluj, že spätná väzba vychádza z mojich odpovedí, nie z domnienok.
 ```
 
 <a name="priprava"></a>
