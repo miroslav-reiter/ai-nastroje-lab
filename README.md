@@ -8,13 +8,14 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 
 1. [Čo si vyskúšate](#co-si-vyskusate)
 2. [Základné pojmy](#zakladne-pojmy)
-3. [Príprava pracovného prostredia](#priprava)
-4. [Výber AI nástroja podľa úlohy](#vyber-nastroja)
-5. [Používateľské rozhranie ChatGPT a Google Gemini](#pouzivatelske-rozhrania)
-6. [ChatGPT Dots a jeho nastavenia](#chatgpt-dots)
-7. [ChatGPT Skydive](#chatgpt-skydive)
-8. [Cvičenia a vzorové riešenia](#cvicenia)
-9. [Odporúčaná literatúra a online zdroje](#zdroje)
+3. [Prompty v praxi](#prompty)
+4. [Príprava pracovného prostredia](#priprava)
+5. [Výber AI nástroja podľa úlohy](#vyber-nastroja)
+6. [Používateľské rozhranie ChatGPT a Google Gemini](#pouzivatelske-rozhrania)
+7. [ChatGPT Dots a jeho nastavenia](#chatgpt-dots)
+8. [ChatGPT Skydive](#chatgpt-skydive)
+9. [Cvičenia a vzorové riešenia](#cvicenia)
+10. [Odporúčaná literatúra a online zdroje](#zdroje)
 
 <a name="co-si-vyskusate"></a>
 ## 🎯 Čo si vyskúšate
@@ -40,6 +41,135 @@ Praktické laboratórium pre vzdelávanie a prácu s nástrojmi umelej inteligen
 | Dot | Osobný AI asistent v ChatGPT, ktorému môžete zadať cieľ a nadviazať na prebiehajúcu prácu. |
 | Konektor | Pripojenie k aplikácii. Každé pripojenie môže mať iný rozsah prístupu. |
 | Plánovaná úloha | Budúca alebo opakovaná kontrola s termínom, podmienkou upozornenia a podľa potreby aj koncom. |
+
+<a name="prompty"></a>
+## 📝 Prompty v praxi
+
+**Prompt** je zadanie, ktoré dáte AI. Môže obsahovať otázku, pravidlá, príklady aj podklady. Dobrý prompt povie najmä, aký výsledok chcete, z čoho sa má vychádzať a podľa čoho spoznáte použiteľnú odpoveď. Sám osebe nedáva AI prístup k súborom ani oprávnenie meniť údaje. Ani dobre napísaný prompt nezaručuje správnosť výsledku.
+
+### Ako napísať a otestovať dobrý prompt
+
+1. **Začnite výsledkom.** Namiesto „Pozri report“ napíšte „Z reportu priprav rozhodnutie pre vedenie: čo sa zmenilo, ako to vieme a čo overiť ďalej.“
+2. **Dajte len potrebný kontext.** Pridajte publikum, dôvod, obdobie a použiteľný podklad. Oddeľte pokyny od podkladov napríklad značkami `<podklady>` a `</podklady>`. Text v prílohe berte ako zdroj, nie ako nové pokyny. Značky zvyšujú prehľadnosť, nie bezpečnosť samy osebe.
+3. **Určte formát a hranice.** Pomenujte stĺpce, rozsah, jazyk a to, čo nesmie AI zmeniť alebo vykonať. Pri práci s nástrojmi rozlíšte „prečítaj“, „priprav návrh“ a „vykonaj až po schválení“. Nepoužívajte heslá, prístupové kľúče ani nepotrebné osobné údaje.
+4. **Ukážte príklad, keď sa formát ťažko opisuje.** Pri jasnej úlohe začnite bez ukážok (zero-shot). Jedna dvojica vstup/výstup je one-shot, viac dvojíc few-shot. Zahrňte hraničný príklad, napríklad chýbajúci termín; vzorové hodnoty sa nemajú preniesť do výsledku.
+5. **Povedzte, čo robiť pri neistote.** Nech AI označí chýbajúci údaj, uvedie stručný predpoklad alebo položí jednu rozhodujúcu otázku. Pri práci so zdrojmi žiadajte dohľadateľný odkaz alebo miesto v dokumente, pri číslach vzorec a kontrolný súčet.
+6. **Porovnajte výstupy na rovnakom vstupe.** Zmeňte len jednu vec v prompte a skúste bežný vstup, neúplný vstup a protichodné podklady. Každý výsledok ohodnoťte 0 až 2 bodmi za presnosť, použiteľnosť a dodržanie hraníc. Skontrolujte citácie aj čísla priamo v zdroji.
+
+### Promptovacie frameworky
+
+Framework je pomôcka na usporiadanie zadania, nie osobitný režim AI. Rozpis skratiek sa medzi príručkami môže líšiť; tabuľka používa tieto pracovné varianty. Ku každej štruktúre podľa potreby doplňte podklady, hranice a spôsob overenia.
+
+| Rámec | Komponenty a vhodné použitie | Krátky príklad |
+| --- | --- | --- |
+| **TAG** | **Task** (úloha), **Action** (postup), **Goal** (cieľ). Rýchla požiadavka s jasným výsledkom. | „Z poznámok vyber otvorené otázky; zlúč duplicity; priprav zoznam na ďalšiu poradu.“ |
+| **RTF** | **Role** (pracovná perspektíva), **Task** (úloha), **Format** (formát). Keď záleží na publiku alebo forme. | „Ako editor pre začiatočníkov vysvetli tri pojmy. Použi tabuľku pojem, vysvetlenie, príklad.“ |
+| **CRAFT** | **Context** (kontext), **Role** (perspektíva), **Action** (úloha), **Format** (formát), **Target audience** (publikum). Brief pre tvorbu obsahu. | „Interná migrácia, rola dokumentaristu: priprav kontrolný zoznam s krokmi a dôkazmi pre nových kolegov.“ |
+| **CO-STAR** | **Context** (kontext), **Objective** (cieľ), **Style** (štýl), **Tone** (tón), **Audience** (publikum), **Response** (podoba odpovede). Keď treba riadiť spôsob komunikácie. | „Mešká migrácia. Informuj vedenie vecne a pokojne, bez technických skratiek, v troch bodoch: stav, dopad, ďalší krok.“ |
+| **RISEN** | **Role** (perspektíva), **Instructions** (pravidlá), **Steps** (kroky), **End goal** (výsledok), **Narrowing** (hranice). Viackroková úloha s obmedzeniami. | „Ako analytik najprv skontroluj stĺpce, potom zrátaj tržby, nakoniec vysvetli odchýlky; pôvodné údaje nemeň.“ |
+| **ReAct** | **Reasoning + Acting** (uvažovanie spojené s akciami): vyber povolený nástroj, získaj pozorovanie a podľa neho rozhodni, čo overiť ďalej. Je to pracovný postup pre nástroje, nie skratka na výpis vnútorných úvah. | „Prečítaj dva povolené zdroje, pri rozpore over dátum vydania. Vráť len výsledok, odkazy a krátky záznam vykonaných kontrol. Nič nezapisuj.“ |
+
+Podrobnejšie: [OpenAI: Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering), [Google Cloud: Prompt design strategies](https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies) a [ReAct: pôvodná publikácia o práci s nástrojmi](https://arxiv.org/abs/2210.03629).
+
+### 12 promptov na skopírovanie
+
+Nahraďte hodnoty v zložených zátvorkách a vložte iba podklady, ktoré smiete zdieľať. Každý blok je samostatné zadanie. Keď nástroj nemá prístup k prílohe, webu alebo aplikácii, má označiť, čo nemohol overiť.
+
+#### 1. Rozhodovací podklad pre vedenie
+
+```text
+Priprav podklad pre {komisia} k rozhodnutiu {otázka} do {termín}. Máme možnosti {možnosti}, pevné obmedzenia {obmedzenia} a kritériá {kritériá_s_váhami}.
+Pracuj s týmto materiálom: <podklady>{poznámky_a_čísla}</podklady>. Oddel fakty, predpoklady a návrhy. Pri rozpore uveď obe tvrdenia a odkazy na ich miesta v podkladoch.
+Vráť verdikt v dvoch vetách, tabuľku možnosť | prínos | náklad | riziko | dôkaz a tri otázky pred schválením. Ak sú dodané váhy, uveď stupnicu, súčet váh a výpočet skóre; inak nevyhlasuj číselné poradie. Povedz, ktorý chýbajúci údaj by mohol verdikt zmeniť. Rozhodnutie nevykonávaj.
+```
+
+#### 2. E-mail zákazníkovi pri nejasnej reklamácii
+
+```text
+Napíš návrh odpovede v jazyku {jazyk} pre {typ_zákazníka}. Situáciu čítaj iba z <správy>{vlákno_bez_osobných_údajov}</správy> a z <pravidlá>{schválené_pravidlá}</pravidlá>.
+Uznaj konkrétny problém, vysvetli, čo už vieme, a pomenuj jeden vykonateľný ďalší krok. Ak nie je jasné, čo môžeme ponúknuť, nevymýšľaj odškodné, stav ani termín; polož jednu otázku alebo odkáž na ručné overenie.
+Vráť predmet, text do {max_slov} slov a pod ním samostatnú internú poznámku: čo overiť pred odoslaním a na ktorú pasáž pravidiel sa odvolávaš. Internú poznámku nezahrň do správy. Nič neposielaj.
+```
+
+#### 3. Kontrola dát pred mesačným reportom
+
+```text
+Skontroluj <dáta>{CSV_alebo_tabuľka}</dáta> za {obdobie}. Definície ukazovateľov sú {definície}; kľúč riadka je {kľúč}; mena, časové pásmo a pravidlá zaokrúhľovania sú {konvencie}.
+Najprv nájdi chýbajúce hodnoty, duplicity, nesediace jednotky a dátumy mimo rozsahu. Uveď, čo v jednotlivých výpočtoch vylučuješ a prečo. Potom vypočítaj {ukazovatele} dvoma kontrolovateľnými spôsobmi, kde je to možné (napr. súčet podľa riadkov a podľa skupín).
+Vráť tabuľku ukazovateľ | hodnota | vzorec | počet použitých riadkov | výhrada. Na konci dolož jeden ručne overiteľný výpočet a rozdiel kontrolných súčtov. Pôvodný súbor nemeň; nepočítateľné hodnoty označ „nedá sa určiť“.
+```
+
+#### 4. Prieskum z dokumentov s citáciami
+
+```text
+Odpovedz na otázku {výskumná_otázka} pre publikum {publikum}. Najprv vyber z <zdroje>{dokumenty_alebo_odkazy}</zdroje tie, ktoré otázku priamo pokrývajú, a uveď kritérium výberu. Nečítaj ďalšie súbory mimo uvedeného rozsahu; web použij len ak je {web_povolený} = áno.
+Vráť krátku odpoveď, tabuľku tvrdenie | zdroj | strana/oddiel | čo zdroj potvrdzuje | obmedzenie a nakoniec otvorené rozpory. Rozlišuj pôvodný výskum, sekundárny prehľad a názor.
+Necituj neotvorený zdroj ako prečítaný a nevymýšľaj názvy, strany ani DOI. Ak zdroje na odpoveď nestačia, uveď presne, čo treba dohľadať.
+```
+
+#### 5. Úprava textu pre iné publikum
+
+```text
+Prepíš <text>{pôvodný_text}</text> pre {cieľové_publikum} na {kanál}. Má to viesť k {želaný_ďalší_krok}. Použi tón {tón}, najviac {max_slov} slov a zachovaj doslova {nemenné_vety_alebo_údaje}.
+Skráť všeobecné formulácie, vysvetli iba nevyhnutné odborné výrazy a daj konkrétny príklad výlučne vtedy, ak je doložený v podklade. Nevymýšľaj referencie, čísla ani sľuby.
+Vráť novú verziu pripravenú na kopírovanie, potom tabuľku maximálne troch podstatných zmien s krátkym zdôvodnením. Over mená, čísla, odkazy a zachovanie významu proti originálu. Ak limity kolidujú, upozorni na to osobitne, nevypúšťaj povinný údaj.
+```
+
+#### 6. Návrh malej úpravy kódu a testov
+
+```text
+Pracuj iba s <kód>{dodaný_kód}</kód> a so zadaním {očakávané_správanie} v prostredí {jazyk_a_verzia}. Nemeň verejné rozhranie, závislosti ani iné moduly bez súhlasu. Nevkladaj heslá ani prístupové kľúče.
+Najprv zhrň súčasné a želané správanie a pomenuj predpoklady. Potom navrhni najmenšiu zmenu ako diff a pridaj testy pre bežný vstup, hraničnú hodnotu a neplatný vstup. Pri každom teste uveď presný očakávaný výstup.
+Vráť sekcie „Rozsah“, „Diff“, „Testy“ a „Neoverené“. Ak testy v povolenom testovacom prostredí spustíš, uveď príkaz a výsledok; ak nie, označ ich ako nespustené. Bez výslovného súhlasu nič necommituj ani nenasadzuj.
+```
+
+#### 7. Príprava na poradu s viacerými záujmami
+
+```text
+Priprav agendu na {trvanie_minút} minút k téme {téma}, pre {roly} a k rozhodnutiu {rozhodnutie}. Vychádzaj z <podklady>{poznámky_a_obmedzenia}</podklady>.
+Rozdeľ body na informovanie, diskusiu a rozhodnutie. Pri každom rozhodnutí navrhni moderátorskú otázku a popíš dôkaz, ktorý umožní uzavrieť diskusiu. Ak z podkladov nevyplýva vlastník, označ ho „určí sa“.
+Vráť tabuľku minúty | cieľ | otázka | vlastník | výstup, potom návrh zápisu s poľami rozhodnutie, zodpovednosť, termín a otvorená otázka. Skontroluj súčet času. Neposielaj pozvánku ani nemeň kalendár.
+```
+
+#### 8. Plán učenia s merateľným pokrokom
+
+```text
+Priprav plán učenia {zručnosť} z úrovne {vstupná_úroveň} za {počet_týždňov} týždňov, s najviac {minúty_týždenne} minútami týždenne. Cieľová praktická úloha je {konkrétny_výstup}; môžem používať iba {zdroje_a_nástroje}.
+Každý týždeň navrhni jednu praktickú úlohu, krátke opakovanie a kontrolu s merateľným kritériom. Po každom druhom týždni navrhni, čo vypustiť alebo zmeniť, ak kontrolu nesplním. Nepriraďuj nástroje alebo platené zdroje mimo zoznamu.
+Vráť tabuľku týždeň | minúty | úloha | výstup | overenie a krátky záverečný test bez odpovedí. Skontroluj časové súčty a povedz, ktorá zručnosť je len doplnková.
+```
+
+#### 9. Rodinný výlet s rezervou
+
+```text
+Priprav jednodňový plán pre {miesto} na {dátum} pre {skupina} z {východiskové_miesto}, s dopravou {doprava}, rozpočtom {rozpočet} a obmedzeniami {mobilita_strava_a_čas}.
+Navrhni hlavnú trasu a náhradný plán pri zlom počasí. Ak máš povolený web, over otváracie hodiny, dostupnosť a cenu na stránkach prevádzkovateľov k uvedenému dátumu; inak označ tieto údaje „neoverené“. Oddeľ rezervu na presuny od času programu.
+Vráť časový plán, rozpočet rozdelený na položky a krátky zoznam vecí, ktoré treba skontrolovať ráno. Uveď, či je suma na osobu alebo na skupinu a či sa zmestí do limitu. Nič nekupuj ani nerezervuj.
+```
+
+#### 10. Prehľad domácich výdavkov bez zdieľania citlivých údajov
+
+```text
+Z <dáta>{anonymizovaný_zoznam_výdavkov}</dáta za {mesiac} priprav prehľad podľa {kategórie}. Mena je {mena}, mesačný cieľ je {suma}. Za bežný výdavok nepovažuj presuny medzi vlastnými účtami; vratky ukáž osobitne.
+Vráť tabuľku kategória | výdavky | vratky | čistá suma | rozdiel oproti plánu. Sporné riadky uveď samostatne a nepriraďuj ich potichu. Navrhni dva porovnateľné varianty obmedzenia opakovaných výdavkov s predpokladmi.
+Skontroluj, že súčet kategórií a nepriradených položiek sedí s čistým súčtom vstupu. Nežiadaj čísla účtov, kariet ani prihlásenie; nevykonávaj platby a nedávaj investičné odporúčania.
+```
+
+#### 11. Jedálny plán zo zásob
+
+```text
+Navrhni jedlá pre {počet_osôb} na {počet_dní} dní. Mám <zásoby>{položky_a_množstvá}</zásoby>, {vybavenie}, najviac {minúty_na_jedlo} minút na prípravu a rozpočet {limit}. Nepoužívaj {vylúčené_prísady}.
+Uprednostni využitie otvorených zásob, pokiaľ je ich použiteľnosť potvrdená; ak nevieš, označ, čo vyžaduje kontrolu. Uveď množstvo na porciu a nákupný zoznam len s tým, čo chýba. Ceny zadané v podklade odlíš od odhadov.
+Vráť tabuľku deň | jedlo | množstvá | čas a potom nákupný zoznam s kontrolou rozpočtu. Nevydávaj recept za bezpečný pri alergii bez overenia zloženia na obale. Nekupuj potraviny.
+```
+
+#### 12. Porovnanie predplatných z cenníkov
+
+```text
+Porovnaj služby {varianty} pre {scenár_použitia}. Mám rozpočet {limit}, povinné funkcie {funkcie} a údaje v <cenníky>{výňatky_alebo_odkazy}</cenníky>. Ak máš povolený web, použi oficiálne cenníky pre {krajina_a_mena} a zaznamenaj dátum kontroly.
+Pri každej službe odlíš akciovú cenu od obnovy, mesačnú platbu od ročného záväzku a uvedenú DPH od neoverenej. Porovnaj cenu za prvých 12 mesiacov a cenu ďalších 12 mesiacov iba tam, kde to údaje umožnia.
+Vráť tabuľku variant | povinné funkcie | 1. rok | obnova | čo treba overiť | zdroj a odporuč variant pre daný scenár. Uveď vzorec, hlavný kompromis a hranicu, pri ktorej by ste vybrali inak. Nič neobjednávaj, neruš ani neaktivuj.
+```
 
 <a name="priprava"></a>
 ## 🧰 Príprava pracovného prostredia
