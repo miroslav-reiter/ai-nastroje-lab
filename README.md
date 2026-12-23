@@ -182,6 +182,8 @@ Po piatich otázkach vráť dve silné stránky, dve veci na tréning a jednu ot
 <a name="vyber-nastroja"></a>
 ## 🧭 Výber AI nástroja podľa úlohy
 
+![Rozhodovací diagram výberu AI nástroja podľa úlohy](obrazky/ai-nastroje-rozhodovaci-diagram.png)
+
 | N | Úloha | Nástroj na zváženie | Čo skontrolovať |
 | ---: | --- | --- | --- |
 | 1 | Osnova, otázky z textu, jednoduchá analýza | [ChatGPT](https://chatgpt.com/) | Neprebral neoverený údaj? |
